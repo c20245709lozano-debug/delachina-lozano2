@@ -1,22 +1,245 @@
-
 ---
-import Card from "../../../components/Card.astro";
+const founders = [
+  {
+    name: "Kimberly Lozano",
+    initial: "K",
+    avatar: "avatar-pink",
+    role: "CO-FOUNDER",
+    profile:
+      "Add a short personal introduction, interests, role in CK Together, and what inspires her work.",
+    education: {
+      degree: "BS Information Systems",
+      school: "Colegio de Sta. Ana de Victorias",
+      status: "3rd Year Student",
+    },
+    experiences: [
+      "Add relevant academic activities or experiences.",
+      "Add workshops, seminars, or training attended.",
+      "Add team collaborations or school project experiences.",
+    ],
+    skills: [
+      "Programming",
+      "UI/UX Design",
+      "Figma",
+      "Database Construction",
+      "Project Planning",
+    ],
+    project: {
+      title: "Project Name",
+      description: "Describe the project's purpose and her contribution.",
+      technologies: ["Technology", "Role"],
+      live: "https://k-lozano.vercel.app/",
+      github: "https://github.com/c20245709lozano-debug",
+    },
+  },
+  {
+    name: "Cuennie De la China",
+    initial: "C",
+    avatar: "avatar-purple",
+    role: "CO-FOUNDER",
+    profile:
+      "Add a short personal introduction, interests, role in CK Together, and what inspires her work.",
+    education: {
+      degree: "BS Information Systems",
+      school: "Colegio de Sta. Ana de Victorias",
+      status: "3rd Year Student",
+    },
+    experiences: [
+      "Add relevant academic activities or experiences.",
+      "Add workshops, seminars, or training attended.",
+      "Add team collaborations or school project experiences.",
+    ],
+    skills: [
+      "System Analysis",
+      "Wireframing",
+      "Project Documentation",
+      "Website Ideation",
+    ],
+    project: {
+      title: "Project Name",
+      description: "Describe the project's purpose and her contribution.",
+      technologies: ["Technology", "Role"],
+      live: "https://cuenniedelachinaaa.vercel.app/",
+      github: "http://github.com/c20245005delachina-prog",
+    },
+  },
+];
 ---
 
-<section id="projects">
-  <h1>Our Projects</h1>
-  <p>Take a look at some of our featured projects.</p>
+<section class="credentials-section projects-section" id="projects">
+  <div class="projects-background"></div>
 
-  <div class="cards">
-    <Card
-      title="CHUCHU"
-      desc="Discover the beauty and attractions of Siquijor."
-    />
+  <div class="projects-container">
 
-    <Card
-      title="CHUCHU"
-      desc="Explore one of the Philippines' famous natural landmarks."
-    />
+    <!-- SECTION HEADER -->
+    <div class="credentials-heading">
+      <span class="section-label">
+        <span class="label-heart">♡</span>
+        OUR JOURNEY & PORTFOLIO
+      </span>
+
+      <h2>
+        Credentials
+        <span class="gradient-text">& Works.</span>
+      </h2>
+
+      <p>
+        Get to know us beyond our introduction.
+        Explore our educational backgrounds, experiences,
+        achievements, and projects as we continue learning
+        and creating through technology.
+      </p>
+    </div>
+
+    <!-- FOUNDERS -->
+    {founders.map((founder) => (
+      <details class="credentials-dropdown">
+
+        <!-- DROPDOWN HEADER -->
+        <summary class="credentials-summary">
+          <div class="credentials-person">
+            <div class={`credentials-avatar ${founder.avatar}`}>
+              {founder.initial}
+            </div>
+
+            <div class="credentials-person-info">
+              <h4>{founder.name}</h4>
+              <span>{founder.role}</span>
+            </div>
+          </div>
+
+          <span class="credentials-toggle" aria-hidden="true">+</span>
+        </summary>
+
+        <!-- DROPDOWN CONTENT -->
+        <div class="credentials-content">
+
+          <!-- PERSONAL PROFILE -->
+          <div class="credential-block">
+            <span class="credential-label">
+              01 / PERSONAL PROFILE
+            </span>
+
+            <h5>About {founder.name}</h5>
+
+            <p>{founder.profile}</p>
+          </div>
+
+          <!-- EDUCATION -->
+          <div class="credential-block">
+            <span class="credential-label">
+              02 / EDUCATION
+            </span>
+
+            <h5>Educational Background</h5>
+
+            <div class="credential-entry">
+              <span class="credential-entry-dot"></span>
+
+              <div>
+                <h6>{founder.education.degree}</h6>
+
+                <p>{founder.education.school}</p>
+
+                <span class="credential-meta">
+                  {founder.education.status}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- EXPERIENCES -->
+          <div class="credential-block">
+            <span class="credential-label">
+              03 / EXPERIENCES
+            </span>
+
+            <h5>Learning & Experiences</h5>
+
+            <ul class="credential-list">
+              {founder.experiences.map((experience) => (
+                <li>{experience}</li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- SKILLS & CERTIFICATES -->
+          <div class="credential-block">
+            <span class="credential-label">
+              04 / CREDENTIALS
+            </span>
+
+            <h5>Skills & Certificates</h5>
+
+            <div class="credential-tags">
+              {founder.skills.map((skill) => (
+                <span>{skill}</span>
+              ))}
+            </div>
+
+            <p class="credential-placeholder">
+              Add earned certificates, completed trainings,
+              or additional verified skills.
+            </p>
+          </div>
+
+          <!-- PROJECTS & WORKS -->
+          <div class="credential-block credential-projects">
+            <span class="credential-label">
+              05 / SELECTED WORK
+            </span>
+
+            <h5>Projects & Works</h5>
+
+            <div class="credential-project-grid">
+              <article class="credential-project-card">
+
+                <span class="project-index">
+                  PROJECT 01
+                </span>
+
+                <h6>{founder.project.title}</h6>
+
+                <p>{founder.project.description}</p>
+
+                <!-- TECHNOLOGIES -->
+                <div class="credential-tags">
+                  {founder.project.technologies.map((technology) => (
+                    <span>{technology}</span>
+                  ))}
+                </div>
+
+                <!-- LIVE PROJECT -->
+                {founder.project.live && (
+                  <a
+                    href={founder.project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="credential-project-link"
+                  >
+                    View Live Project ↗
+                  </a>
+                )}
+
+                <!-- GITHUB -->
+                {founder.project.github && (
+                  <a
+                    href={founder.project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="credential-project-link project-github-link"
+                  >
+                    GitHub Repository ↗
+                  </a>
+                )}
+
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </details>
+    ))}
+
   </div>
 </section>
-H
