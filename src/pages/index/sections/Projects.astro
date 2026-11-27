@@ -1,3 +1,4 @@
+
 ---
 const founders = [
   {
@@ -6,7 +7,7 @@ const founders = [
     avatar: "avatar-pink",
     role: "CO-FOUNDER",
     profile:
-      "Add a short personal introduction, interests, role in CK Together, and what inspires her work.",
+      "Hi! I'm Kimberly Lozano, a student who enjoys exploring technology, designing creative ideas, and learning how to turn concepts into meaningful digital experiences. As a co-founder of CK Together, I contribute to the development, design, and planning of our projects while continuously improving my technical skills in web development, programming, UI/UX design, and database management. Beyond technical work, I value teamwork, communication, problem-solving, adaptability, creativity, and time management. I'm inspired by the possibilities of technology, the process of learning something new, and the idea of creating solutions that are both useful and meaningful to others.",
     education: {
       degree: "BS Information Systems",
       school: "Colegio de Sta. Ana de Victorias",
@@ -23,6 +24,14 @@ const founders = [
       "Figma",
       "Database Construction",
       "Project Planning",
+    ],
+    nonTechnicalSkills: [
+      "Communication",
+      "Teamwork",
+      "Creativity",
+      "Problem-Solving",
+      "Adaptability",
+      "Time Management",
     ],
     project: {
       title: "Lozano Portfolio",
@@ -54,6 +63,14 @@ const founders = [
       "Wireframing",
       "Project Documentation",
       "Website Ideation",
+    ],
+    nonTechnicalSkills: [
+      "Communication",
+      "Collaboration",
+      "Critical Thinking",
+      "Organization",
+      "Leadership",
+      "Adaptability",
     ],
     project: {
       title: "Cuennie De La China Portfolio",
@@ -163,13 +180,13 @@ const founders = [
             </ul>
           </div>
 
-          <!-- SKILLS & CERTIFICATES -->
+          <!-- TECHNICAL SKILLS -->
           <div class="credential-block">
             <span class="credential-label">
-              04 / CREDENTIALS
+              04 / TECHNICAL SKILLS
             </span>
 
-            <h5>Skills & Certificates</h5>
+            <h5>Technical Skills & Certificates</h5>
 
             <div class="credential-tags">
               {founder.skills.map((skill) => (
@@ -179,14 +196,29 @@ const founders = [
 
             <p class="credential-placeholder">
               Add earned certificates, completed trainings,
-              or additional verified skills.
+              or additional verified technical skills.
             </p>
+          </div>
+
+          <!-- NON-TECHNICAL SKILLS -->
+          <div class="credential-block">
+            <span class="credential-label">
+              05 / NON-TECHNICAL SKILLS
+            </span>
+
+            <h5>Personal & Interpersonal Skills</h5>
+
+            <div class="credential-tags">
+              {founder.nonTechnicalSkills.map((skill) => (
+                <span>{skill}</span>
+              ))}
+            </div>
           </div>
 
           <!-- PROJECTS & WORKS -->
           <div class="credential-block credential-projects">
             <span class="credential-label">
-              05 / SELECTED WORK
+              06 / SELECTED WORK
             </span>
 
             <h5>Projects & Works</h5>
