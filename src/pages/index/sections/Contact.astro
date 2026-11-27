@@ -1,5 +1,4 @@
-
-<section class="contact-section" id="contact">
+~<section class="contact-section" id="contact">
   <div class="contact-container">
 
     <div class="contact-heading">
@@ -18,7 +17,7 @@
       </p>
     </div>
 
-    <form class="contact-form" action="mailto:hello@example.com" method="POST" enctype="text/plain">
+    <form class="contact-form" id="contact-form">
 
       <div class="form-row">
         <div class="form-group">
@@ -26,8 +25,9 @@
           <input
             type="text"
             id="name"
-            name="Name"
+            name="name"
             placeholder="Enter your name"
+            autocomplete="name"
             required
           />
         </div>
@@ -37,8 +37,9 @@
           <input
             type="email"
             id="email"
-            name="Email"
+            name="email"
             placeholder="Enter your email"
+            autocomplete="email"
             required
           />
         </div>
@@ -46,7 +47,7 @@
 
       <div class="form-group">
         <label for="project">Project Type</label>
-        <select id="project" name="Project Type" required>
+        <select id="project" name="project" required>
           <option value="" disabled selected>Select a project type</option>
           <option value="Website Development">Website Development</option>
           <option value="UI/UX Design">UI/UX Design</option>
@@ -59,16 +60,24 @@
         <label for="message">Tell Us About Your Project</label>
         <textarea
           id="message"
-          name="Message"
+          name="message"
           rows="5"
           placeholder="Share your ideas, goals, or project details..."
           required
         ></textarea>
       </div>
 
-      <button type="submit" class="contact-button">
-        Send Project Inquiry <span>↗</span>
+      <button type="submit" class="contact-button" id="contact-submit">
+        <span id="button-text">Send Project Inquiry</span>
+        <span aria-hidden="true">↗</span>
       </button>
+
+      <p
+        class="contact-form-status"
+        id="contact-form-status"
+        role="status"
+        aria-live="polite"
+      ></p>
 
     </form>
 
@@ -79,3 +88,71 @@
 
   </div>
 </section>
+
+<script>
+  import emailjs from "@emailjs/browser";
+
+  const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
+  const submitButton = document.querySelector<HTMLButtonElement>("#contact-submit");
+  const buttonText = document.querySelector<HTMLSpanElement>("#button-text");
+  const statusMessage = document.querySelector<HTMLParagraphElement>("#contact-form-status");
+
+  if (
+    contactForm &&
+    submitButton &&
+    buttonText &&
+    statusMessage
+  ) {
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+
+      submitButton.disabled = true;
+      buttonText.textContent = "Sending...";
+      statusMessage.textContent = "";
+      statusMessage.className = "contact-form-status";
+
+      const formData = new FormData(contactForm);
+
+      const templateParams = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        project: formData.get("project"),
+        message: formData.get("message"),
+        time: new Date().toLocaleString(),
+      };
+
+      try {
+        await emailjs.send(
+          import.meta.env.PUBLIC_EMAILJS_SERVICE_ID,
+          import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID,
+          templateParams,
+          {
+            publicKey: import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY,
+          }
+        );
+
+        statusMessage.textContent =
+          "Your inquiry has been sent successfully! We'll get back to you soon.";
+
+        statusMessage.classList.add("success");
+
+        contactForm.reset();
+      } catch (error) {
+        console.error("EmailJS submission failed:", error);
+
+        statusMessage.textContent =
+          "Something went wrong while sending your message. Please try again.";
+
+        statusMessage.classList.add("error");
+      } finally {
+        submitButton.disabled = false;
+        buttonText.textContent = "Send Project Inquiry";
+      }
+    });
+  }
+</script>

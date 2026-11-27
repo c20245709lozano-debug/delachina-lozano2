@@ -1,6 +1,7 @@
 
 ---
 import Card from "../../../components/Card.astro";
+import friendshipPhoto from "../../../images/we.png";
 ---
 
 <section class="hero" id="hero">
@@ -60,27 +61,13 @@ import Card from "../../../components/Card.astro";
           <span>✧</span>
         </div>
 
-        <div class="friendship-art">
-
-          <div class="sun-shape"></div>
-          <div class="flower flower-one">✿</div>
-          <div class="flower flower-two">✿</div>
-
-          <div class="person person-one">
-            <div class="person-head"></div>
-            <div class="person-body"></div>
-          </div>
-
-          <div class="person person-two">
-            <div class="person-head"></div>
-            <div class="person-body"></div>
-          </div>
-
-          <div class="art-caption">
-            Ideas connect.<br />
-            Creativity grows.
-          </div>
-
+        <!-- PHOTO -->
+        <div class="friendship-art photo-art">
+          <img
+            src={friendshipPhoto.src}
+            alt="Two friends from CK Together"
+            class="friendship-photo"
+          />
         </div>
 
         <div class="illustration-footer">

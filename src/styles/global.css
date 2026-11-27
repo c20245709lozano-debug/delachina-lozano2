@@ -2438,7 +2438,6 @@ html {
   flex-direction: column;
   align-items: flex-start;
   padding: 25px;
-  overflow: hidden;
   border: 1px solid #eee3f4;
   border-radius: 17px;
   background: white;
@@ -2519,6 +2518,7 @@ html {
 .process-card .card {
   position: relative;
   width: 100%;
+  min-width: 0;
   padding: 0;
   border: none;
   background: transparent;
@@ -2539,6 +2539,8 @@ html {
 
 .process-card .card p {
   margin: 0;
+  text-indent: 0;
+  overflow-wrap: break-word;
   color: #92849a;
   font-size: 11px;
   line-height: 1.85;
@@ -3056,4 +3058,520 @@ html {
   .skills-section {
     margin-top: 50px;
   }
+}
+
+/* =========================================
+   HERO PHOTO
+========================================= */
+
+.hero .photo-art {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 24px;
+  aspect-ratio: 5 / 4;
+}
+
+.hero .friendship-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 24px;
+}
+
+
+/* ==========================================
+   CREDENTIALS & WORKS DROPDOWN
+========================================== */
+
+.credentials-section {
+  width: 100%;
+}
+
+.credentials-dropdown {
+  width: 100%;
+  margin-top: 1.25rem;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.credentials-dropdown:hover {
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.08);
+}
+
+/* Dropdown header */
+.credentials-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.75rem;
+  cursor: pointer;
+  list-style: none;
+  gap: 1rem;
+}
+
+.credentials-summary::-webkit-details-marker {
+  display: none;
+}
+
+.credentials-summary::marker {
+  content: "";
+}
+
+.credentials-person {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.credentials-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.credentials-person-info h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.credentials-person-info span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* Toggle icon */
+.credentials-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(167, 139, 250, 0.12);
+  color: #9b7bc7;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.credentials-dropdown[open] .credentials-toggle {
+  transform: rotate(45deg);
+  background: rgba(167, 139, 250, 0.22);
+}
+
+/* Dropdown content */
+.credentials-content {
+  padding: 0 1.75rem 1.75rem;
+  animation: credentialsReveal 0.35s ease;
+}
+
+@keyframes credentialsReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.credential-block {
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(167, 139, 250, 0.16);
+}
+
+.credential-label {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: #a17bc9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.credential-block h5 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.credential-block p {
+  line-height: 1.8;
+}
+
+.credential-entry {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+.credential-entry-dot {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-top: 0.45rem;
+  border-radius: 50%;
+  background: #c4a4e9;
+}
+
+.credential-entry h6 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.credential-entry p {
+  margin: 0;
+}
+
+.credential-meta {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+.credential-list {
+  padding-left: 1.25rem;
+  line-height: 2;
+}
+
+.credential-list li {
+  padding-left: 0.3rem;
+}
+
+/* Skill tags */
+.credential-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.credential-tags span {
+  display: inline-flex;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  border-radius: 50px;
+  background: rgba(196, 164, 233, 0.12);
+  font-size: 0.8rem;
+}
+
+/* Project cards */
+.credential-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.credential-project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 22px;
+  background: rgba(196, 164, 233, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.credential-project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.08);
+}
+
+.project-index {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  color: #a17bc9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.credential-project-card h6 {
+  margin: 0 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.credential-project-card p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.credential-project-card .credential-tags {
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+.credential-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #c9a8ec, #e5b9dc);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.credential-project-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
+
+.project-github-link {
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: transparent;
+  color: #a17bc9;
+}
+
+.credential-placeholder {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .credentials-summary {
+    padding: 1.2rem;
+  }
+
+  .credentials-content {
+    padding: 0 1.2rem 1.2rem;
+  }
+
+  .credential-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credentials-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .credential-project-card {
+    padding: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credentials-dropdown,
+  .credentials-toggle,
+  .credential-project-card,
+  .credential-project-link {
+    transition: none;
+  }
+
+  .credentials-content {
+    animation: none;
+  }
+}
+
+/* PROCESS TEXT CLIPPING FIX */
+.process-card,
+.process-card .card,
+.process-card .card h1,
+.process-card .card p,
+.process-card .step-label,
+.process-card .process-card-top,
+.process-card .process-footer {
+  overflow: visible !important;
+  clip-path: none !important;
+  mask-image: none !important;
+  transform: none;
+}
+
+.process-card .card h1,
+.process-card .card p {
+  position: static;
+  width: 100%;
+  margin-left: 0;
+  padding-left: 0;
+  text-indent: 0;
+  white-space: normal;
+}
+
+/* CONTACT FORM SUBMISSION FEEDBACK */
+
+.contact-form-status {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+  min-height: 0;
+}
+
+.contact-form-status:empty {
+  display: none;
+}
+
+.contact-form-status.success {
+  color: #6d4b9a;
+}
+
+.contact-form-status.error {
+  color: #c44b5b;
+}
+
+.contact-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   FRIENDSHIP ART - KIM PHOTO
+   KIM = PINK
+========================================= */
+
+.friend.friend-one.friend-kim {
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  background: #e7a4c5;
+  border-radius: 100px 100px 35px 35px;
+}
+
+.friend.friend-one.friend-kim .friend-head,
+.friend.friend-one.friend-kim .friend-body {
+  display: none;
+}
+
+.friend.friend-one.friend-kim img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: inherit;
+}
+/* =========================================
+   FRIENDSHIP ART - PHOTO FIGURES
+   KIM = PINK
+   CUENNIE = PURPLE
+========================================= */
+
+.friend.friend-one.friend-kim,
+.friend.friend-two.friend-cuennie {
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  border-radius: 100px 100px 35px 35px;
+}
+
+/* KIM - PINK */
+.friend.friend-one.friend-kim {
+  background: #e7a4c5;
+}
+
+.friend.friend-one.friend-kim .friend-head,
+.friend.friend-one.friend-kim .friend-body {
+  display: none;
+}
+
+/* CUENNIE - PURPLE */
+.friend.friend-two.friend-cuennie {
+  background: #a78bd2;
+}
+
+.friend.friend-two.friend-cuennie .friend-head,
+.friend.friend-two.friend-cuennie .friend-body {
+  display: none;
+}
+
+/* BOTH PHOTOS */
+.friend.friend-one.friend-kim img,
+.friend.friend-two.friend-cuennie img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* PHOTO CROPPING */
+.friend.friend-one.friend-kim img {
+  object-position: center 30%;
+}
+
+.friend.friend-two.friend-cuennie img {
+  object-position: center 30%;
+}
+
+
+/* =========================================
+   FRIENDSHIP ART - PHOTO FIGURES
+   KIM = PINK
+   CUENNIE = PURPLE
+========================================= */
+
+.friend.friend-one.friend-kim,
+.friend.friend-two.friend-cuennie {
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  border-radius: 100px 100px 35px 35px;
+}
+
+/* KIM - PINK */
+.friend.friend-one.friend-kim {
+  background: #e7a4c5;
+}
+
+.friend.friend-one.friend-kim .friend-head,
+.friend.friend-one.friend-kim .friend-body {
+  display: none;
+}
+
+/* CUENNIE - PURPLE */
+.friend.friend-two.friend-cuennie {
+  background: #a78bd2;
+}
+
+.friend.friend-two.friend-cuennie .friend-head,
+.friend.friend-two.friend-cuennie .friend-body {
+  display: none;
+}
+
+/* BOTH PHOTOS */
+.friend.friend-one.friend-kim img,
+.friend.friend-two.friend-cuennie img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* PHOTO CROPPING */
+.friend.friend-one.friend-kim img {
+  object-position: center 30%;
+}
+
+.friend.friend-two.friend-cuennie img {
+  object-position: center 30%;
 }
