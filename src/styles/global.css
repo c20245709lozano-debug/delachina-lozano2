@@ -3575,3 +3575,33 @@ html {
 .friend.friend-two.friend-cuennie img {
   object-position: center 30%;
 }
+
+
+/* RESPONSIVE HERO HEADING FIX */
+.hero-heading {
+  width: 100%;
+  max-width: 100%;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.95;
+  overflow-wrap: break-word;
+}
+
+.hero-heading span {
+  display: block;
+  max-width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .hero-heading {
+    font-size: clamp(2.8rem, 10vw, 5rem);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .hero-heading {
+    font-size: clamp(2.2rem, 11vw, 3.5rem);
+    line-height: 1;
+  }
+}
